@@ -1,0 +1,47 @@
+========================================================================================================================
+                                            BENCHMARK WORKLOAD COMPOSITION                                              
+========================================================================================================================
+  Instruction Type          | Instruction Count | Percentage of Workload
+  --------------------------+-------------------+-----------------------
+  Conditional Branch (COND) |                72 |                 72.0%
+  Direct Uncond Jump (JUMP) |                 6 |                  6.0%
+  Subroutine Call   (CALL)  |                11 |                 11.0%
+  Subroutine Return (RET)   |                11 |                 11.0%
+  --------------------------+-------------------+-----------------------
+  Total Benchmark Workload  |               100 |                100.0%
+========================================================================================================================
+
+========================================================================================================================
+                                  BRANCH PREDICTION ACCURACY AND PENALTY COMPARISON TABLE                               
+========================================================================================================================
+Metric                               | 1. Baseline (NT) | 2. BHT Only      | 3. BHT + BTB     | 4. Full (+RAS)  
+-------------------------------------+------------------+------------------+------------------+------------------
+Total Conditional Branches           |               72 |               72 |               72 |               72
+Correct Direction Predictions        |               24 |               49 |               49 |               49
+Incorrect Direction Predictions      |               48 |               23 |               23 |               23
+Direction Prediction Accuracy        |           33.33% |           68.06% |           68.06% |           68.06%
+-------------------------------------+------------------+------------------+------------------+------------------
+BTB Hits                             |              N/A |              N/A |               69 |               64
+BTB Misses                           |              N/A |              N/A |               31 |               25
+RAS Hits                             |              N/A |              N/A |              N/A |               11
+RAS Misses                           |              N/A |              N/A |              N/A |                0
+-------------------------------------+------------------+------------------+------------------+------------------
+Total Branch Instructions            |              100 |              100 |              100 |              100
+Correct Next-PC Predictions          |               24 |               24 |               55 |               64
+Incorrect Next-PC Predictions        |               76 |               76 |               45 |               36
+Overall Next-PC Prediction Accuracy  |           24.00% |           24.00% |           55.00% |           64.00%
+-------------------------------------+------------------+------------------+------------------+------------------
+Total Next-PC Mispredictions         |               76 |               76 |               45 |               36
+Mispred Penalty (Clock Cycles)       |              228 |              228 |              135 |              108
+Penalty Reduction vs Baseline        |            0.00% |            0.00% |           40.79% |           52.63%
+Effective Execution Cycles           |              328 |              328 |              235 |              208
+Execution Speedup vs Baseline        |            1.00x |            1.00x |            1.40x |            1.58x
+========================================================================================================================
+Note: Misprediction penalty is calculated assuming 3 cycles per next-PC misprediction.
+      This is an illustrative simulation model assumption, not a universal processor value.
+
+
+Functional Test Cases Verification Summary:
+  Total Functional Test Cases: 14
+  Passed: 14
+  Failed: 0

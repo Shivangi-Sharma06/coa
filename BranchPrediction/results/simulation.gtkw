@@ -1,0 +1,46 @@
+[*]
+[*] GTKWave Analyzer v3.3.128 (w)1999-2026 BSI
+[*]
+[dumpfile] "results/simulation.vcd"
+[savefile] "results/simulation.gtkw"
+[timestart] 0
+[size] 1920 1080
+[pos] -1 -1
+*-22.000000 50000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_branch_predictor.
+[treeopen] tb_branch_predictor.dut.
+@28
+tb_branch_predictor.clk
+tb_branch_predictor.rst_n
+@200
+-CONTROL & LOOKUP
+@22
+tb_branch_predictor.cfg_mode[1:0]
+tb_branch_predictor.pc[31:0]
+tb_branch_predictor.inst_type[1:0]
+@200
+-PREDICTIONS
+@28
+tb_branch_predictor.pred_taken
+@22
+tb_branch_predictor.pred_next_pc[31:0]
+tb_branch_predictor.bht_state[1:0]
+@28
+tb_branch_predictor.pred_hit
+tb_branch_predictor.btb_hit
+tb_branch_predictor.ras_hit
+tb_branch_predictor.ras_empty
+tb_branch_predictor.ras_full
+@200
+-ACTUAL / RESOLUTION
+@28
+tb_branch_predictor.update_en
+@22
+tb_branch_predictor.update_pc[31:0]
+tb_branch_predictor.update_inst_type[1:0]
+@28
+tb_branch_predictor.actual_taken
+@22
+tb_branch_predictor.actual_target_pc[31:0]
+[pattern_trace] 1
+[pattern_trace] 0
